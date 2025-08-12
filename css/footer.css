@@ -1,0 +1,447 @@
+/* Footer Styles */
+footer {
+    background-color: #FBEFF2; /* پس‌زمینه کلی فوتر */
+    color: #fff;
+    text-align: center;
+    padding: 20px 0; /* کمی فاصله بالا و پایین */
+    margin-top: 30px;
+}
+
+.footer-content {
+    display: flex; /* استفاده از Flexbox برای چیدمان */
+    flex-wrap: wrap; /* اجازه می‌دهد آیتم‌ها در صورت نیاز به سطر بعدی بروند */
+    justify-content: space-around; /* توزیع فضا بین آیتم‌ها */
+    align-items: center; /* هم‌ترازی عمودی آیتم‌ها */
+    padding: 20px 0;
+}
+
+.footer-field {
+    background-color: #FBEFF2; /* رنگ پس‌زمینه فیلدها */
+    color: #79043C; /* رنگ متن فیلدها */
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    margin: 10px; /* کمی فاصله بین فیلدها */
+    border-radius: 8px; /* گوشه‌های گرد */
+    flex: 1; /* اجازه می‌دهد فیلدها فضا را به اشتراک بگذارند */
+    min-width: 200px; /* حداقل عرض برای هر فیلد */
+    box-sizing: border-box; /* محاسبه padding و border در عرض */
+    line-height: 2.0; /* فاصله بین خطوط را 2 برابر می‌کند */
+   
+}
+
+.footer-field .icon {
+    font-size: 24px; /* اندازه آیکون */
+    margin-right: 15px; /* فاصله بین آیکون و متن */
+    color: #A10550; /* رنگ آیکون */
+}
+
+.footer-field .text {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* کادر پایین با بک گراند #510228 و متن سفید */
+.footer-bottom-custom {
+    background-color: #510228; /* رنگ پس‌زمینه دلخواه */
+    color: #fff; /* رنگ متن سفید */
+    padding: 20px 0;
+    margin-top: 20px; /* فاصله از فیلدهای بالا */
+    text-align: center; /* متن در وسط */
+
+}
+.h4{
+    text-align: left; direction: ltr; margin-left: 15px;
+}
+.footer-bottom-custom p{
+    margin: 0;
+    margin-left: 15px;
+    font-size: 14px;
+    line-height: 1.9; 
+    text-align: left;
+    direction: ltr; 
+    font-size: 12px;
+}
+
+/* Responsive Adjustments for Footer */
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .footer-field {
+        flex: none;
+        min-width: unset;
+        width: calc(50% - 20px);
+        display: inline-block;
+        vertical-align: top;
+    }
+    .footer-content .footer-field:nth-child(odd) {
+        margin-right: 10px;
+    }
+    .footer-content .footer-field:nth-child(even) {
+        margin-left: 10px;
+    }
+    .footer-content .footer-field:last-child:nth-child(odd) {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .footer-content {
+         justify-content: center;
+    }
+    .footer-content .footer-field:nth-child(4n+1),
+    .footer-content .footer-field:nth-child(4n+2) {
+         width: calc(50% - 20px);
+         display: inline-block;
+         margin-right: 10px;
+         margin-left: 0;
+    }
+    .footer-content .footer-field:nth-child(4n+3),
+    .footer-content .footer-field:nth-child(4n+4) {
+         width: calc(50% - 20px);
+         display: inline-block;
+         margin-left: 10px;
+         margin-right: 0;
+    }
+    .footer-content .footer-field:last-child:nth-child(4n+3) {
+        margin-right: auto;
+        margin-left: auto;
+        width: 50%;
+    }
+
+}
+
+@media (max-width: 480px) {
+    .footer-field .icon {
+        font-size: 20px;
+        margin-right: 10px;
+    }
+    .footer-field .text {
+        font-size: 14px;
+    }
+    .footer-field {
+        padding: 10px 15px;
+        margin: 5px 0;
+    }
+    .footer-content .footer-field {
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+    }
+    
+}
+.email-input-wrapper {
+    position: relative; /* برای موقعیت‌دهی آیکون نسبت به این کانتینر */
+    display: inline-block; /* یا block بسته به نیاز شما */
+    width: 100%; /* عرض کلی wrapper */
+    margin: 23px 20px;
+    color: white;
+  }
+  
+  .email-input-wrapper input {
+    border: none;
+    border-bottom: 1px solid #ccc;
+    padding: 10px;
+    font-size: 12px;
+    width: 100%; /* کادر ورودی 100% عرض wrapper را بگیرد */
+    box-sizing: border-box; /* Padding و Border را در عرض محاسبه کند */
+    padding-right: 40px; /* فضایی برای آیکون در سمت راست ایجاد کند */
+    direction: ltr; /* اطمینان از چپ به راست بودن برای متن انگلیسی */
+    text-align: left;
+    background-color: transparent;
+    height: 10px;
+  }
+  
+  /* استایل برای placeholder */
+  .email-input-wrapper input::placeholder {
+    color: #aaa;
+  }
+  
+  /* استایل برای آیکون */
+  .my-icon {
+    position: absolute; /* موقعیت‌دهی مطلق نسبت به wrapper */
+    right: 20px; /* فاصله آیکون از سمت راست wrapper */
+    /* قرار دادن آیکون در وسط ارتفاع */
+    transform: translateY(-50%); /* تنظیم دقیق موقعیت عمودی */
+    width: 40px; /* عرض آیکون (قابل تنظیم) */
+    height: 40px; /* ارتفاع آیکون (قابل تنظیم) */
+    /* اگر آیکون شما نیاز به رنگ خاصی دارد و SVG است، می‌توانید از فیلتر استفاده کنید: */
+    /* filter: invert(50%) sepia(100%) saturate(1000%) hue-rotate(180deg); */
+   
+  }
+  .my-icon-svg {
+    position: absolute; /* قرار دادن آیکون به صورت مطلق */
+    right: 20px; /* فاصله از سمت راست */
+    /* قرار گرفتن در وسط عمودی */
+    transform: translateY(-50%); /* تنظیم دقیق موقعیت عمودی */
+    width: 30px; /* اندازه آیکون */
+    height: 40px; /* اندازه آیکون */
+    fill: white; /* رنگ آیکون را سفید می‌کند */
+    /* اگر آیکون شما از stroke استفاده می‌کند، به جای fill از stroke استفاده کنید */
+    /* stroke: white; */
+    /* stroke-width: 2; */
+    order: 1;
+    stroke: white !important; 
+    stroke-width: 1!important;
+  }
+
+  /* استایل برای خط زیرین هنگام فوکوس */
+  .email-input-wrapper input:focus {
+    border-bottom: 2px solid #007bff;
+  }
+  .checkbox-container {
+    display: flex; /* برای قرار دادن آیتم‌ها در کنار هم */
+    align-items: center; /* برای هم‌تراز کردن عمودی آیتم‌ها */
+    margin-bottom: 15px; /* ایجاد فاصله از پایین */
+  }
+  
+  .checkbox-container input[type="checkbox"] {
+    margin-right: 10px; /* ایجاد فاصله بین چک‌باکس و متن */
+    order: 1; /* اولویت نمایش چک‌باکس (سمت چپ) */
+  }
+  
+  .checkbox-container label {
+    order: 2; /* اولویت نمایش متن (سمت راست) */
+    cursor: pointer; /* تغییر نشانگر موس هنگام رفتن روی متن */
+    font-size: 10px;
+  }
+
+  .button-container {
+    width: 100%; /* کانتینر دکمه تمام عرض صفحه را می‌گیرد */
+    display: flex;
+    justify-content: center; /* دکمه را در وسط افقی قرار می‌دهد (اختیاری) */
+    padding: 20px 0; /* کمی فاصله از بالا و پایین */
+}
+
+.subscribe-button {
+    width: 100%; /* عرض دکمه 100% */
+    max-width: 600px; /* می‌توانید یک حداکثر عرض تعیین کنید تا خیلی کشیده نشود */
+    padding: 15px 20px; /* فضای داخلی دکمه */
+    font-size: 11px; /* اندازه متن */
+    color: white;
+    opacity: 40%;
+    background-color: transparent; /* بدون بک‌گراند */
+    border: 1px solid white; /* border نازک همرنگ متن */
+    cursor: pointer; /* تغییر نشانگر موس به اشاره‌گر */
+    transition: all 0.3s ease; /* انیمیشن نرم برای تغییرات */
+    box-sizing: border-box; /* برای اینکه padding و border در عرض 100% حساب شوند */
+
+}
+
+/* افکت هنگام هاور کردن موس روی دکمه (اختیاری) */
+.subscribe-button:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* بک‌گراند کمی تیره تر */
+    color: white; /* رنگ متن کمی روشن‌تر */
+    border-color: white; /* رنگ border سفید */
+}
+
+/* برای اینکه دکمه در موبایل هم تمام عرض را بگیرد */
+@media (max-width: 600px) {
+    .subscribe-button {
+        width: 100%;
+        max-width: none; /* حداکثر عرض را برمی‌داریم */
+        border-radius: 0; /* لبه‌های گرد را برمی‌داریم */
+    }
+    .button-container {
+        padding: 0; /* فاصله از بالا و پایین را هم حذف می‌کنیم */
+    }
+}
+.custom-container {
+    width: 100%;
+    padding: 30px; /* فضای داخلی کانتینر */
+    /* بدون border */
+    box-sizing: border-box; /* padding در عرض 100% لحاظ شود */
+    background-color: #280114;
+    
+}
+
+/* برای بخش متن‌های بالا */
+.top-section {
+    display: flex;
+    flex-direction: column; /* متن‌ها زیر هم باشند */
+    gap: 15px; /* فاصله بین سطرهای متن */
+}
+
+.text-row {
+    display: flex; /* آیکون و متن در یک خط */
+    align-items: center; /* هم‌تراز کردن عمودی */
+}
+
+.icon-svg.left-icon {
+    width: 28px; /* اندازه آیکون سمت چپ */
+    height: 28px;
+    margin-right: 12px; /* مارجین کم بین آیکون و متن */
+    fill: #FA58A6; /* رنگ آیکون */
+    flex-shrink: 0; /* جلوگیری از کوچک شدن آیکون */
+}
+
+.text-content {
+    color: white; /* رنگ متن */
+    font-size: 12px; /* اندازه متن */
+    line-height: 1.5; /* فاصله بین خطوط متن */
+}
+
+/* برای بخش آیکون‌های پایین */
+.bottom-section {
+    display: flex; /* آیکون‌ها کنار هم */
+    justify-content: center; /* وسط‌چین کردن آیکون‌ها */
+    align-items: center;
+    flex-wrap: wrap; /* اگر تعداد زیاد بود، به خط بعدی بروند */
+    gap: 25px; /* فاصله بین آیکون‌ها */
+    padding-top: 20px; /* کمی فاصله از بالای بخش */
+}
+
+.icon-svg.bottom-icon {
+    width: 30px; /* اندازه آیکون‌ها */
+    height: 30px;
+    fill: #FA58A6; /* رنگ آیکون‌ها */
+    transition: transform 0.2s ease-in-out; /* انیمیشن کوچک برای هاور */
+}
+
+.icon-svg.bottom-icon:hover {
+    transform: translateY(-3px) scale(1.1); /* کمی افکت هاور */
+}
+
+/* ریسپانسیو کردن */
+@media (max-width: 768px) {
+    .custom-container {
+        padding: 20px;
+    }
+
+    .icon-svg.left-icon {
+        width: 24px;
+        height: 24px;
+        margin-right: 10px;
+    }
+
+    .text-content {
+        font-size: 12px;
+    }
+
+    .bottom-section {
+        gap: 20px; /* فاصله کمتر بین آیکون‌ها در صفحه کوچکتر */
+        justify-content: space-around; /* توزیع بهتر آیکون‌ها */
+    }
+
+    .icon-svg.bottom-icon {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    .custom-container {
+        padding: 15px;
+    }
+
+    .top-section {
+        gap: 10px;
+    }
+
+    .icon-svg.left-icon {
+        width: 22px;
+        height: 22px;
+        margin-right: 8px;
+    }
+
+    .text-content {
+        font-size: 13px;
+    }
+
+    .bottom-section {
+        gap: 15px;
+        justify-content: center; /* وسط‌چین کردن در صفحات خیلی کوچک */
+    }
+
+    .icon-svg.bottom-icon {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+.footer-custom-container {
+    background-color: #14010A;
+    border: none;
+    padding: 20px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    color: #ACACAC;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.footer-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+.footer-top-info {
+    display: flex;
+    align-items: center; /* آیکون و متن در بخش بالا هم‌تراز شوند */
+    margin-bottom: 15px;
+    flex-wrap: wrap; /* در صورت نیاز، آیتم‌ها به خط بعدی بروند */
+    flex-direction: row; /* **تغییر کلیدی**: تنظیم چیدمان به صورت ردیفی */
+}
+
+
+.footer-info-icon {
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.footer-top-text {
+    margin: 0;
+    font-size: 10px;
+    color: #CBCBCB;
+}
+
+.footer-bottom-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.footer-link-item {
+    color: #ACACAC;
+    text-decoration: none;
+    font-size: 10px;
+    margin: 0 10px;
+}
+
+.footer-link-item:hover {
+    text-decoration: underline;
+}
+
+/* Media query برای اطمینان از ریسپانسیو بودن */
+@media (max-width: 768px) {
+    .footer-custom-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .footer-top-info {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 10px;
+    }
+    .footer-info-icon {
+        margin-right: 0;
+        margin-bottom: 5px;
+    }
+    .footer-bottom-links {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .footer-link-item {
+        margin: 5px 0;
+    }
+}
+
+
+
+  

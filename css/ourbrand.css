@@ -1,0 +1,62 @@
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #fff;
+    color: #333;
+}
+
+.brand-icon{
+    width: 50px;
+    height: auto;
+    margin-bottom: 16px;
+}
+
+.brand-container {
+    max-width: 800px;
+    margin: 50px auto;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    color: #A10550;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #510228;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.explore-button {
+    background-color: #A10550;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1em;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.explore-button:hover {
+    background-color: #510228;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2em;
+    }
+    
+    p {
+        font-size: 0.9em;
+    }
+
+    .explore-button {
+        width: 100%;
+        font-size: 0.9em;
+    }
+}

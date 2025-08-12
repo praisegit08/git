@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beautya - FAQ</title>
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="/css/faq.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    
+    <header  style="font-family: Roboto;font-style: italic;">
+      
+        <div class="right-header">
+             <!-- دایره‌ها -->
+             <div class="circle red"></div>
+             <div class="circle yellow"></div>
+             <div class="circle green"></div>
+            
+            
+             <img style="height: 13px;" src="img/Sidebar.svg">
+             <img style="margin-left: 4px; height: 4px;" src="img/Dropdown.png">
+             <img style="margin-left: 17px; margin-right: 12px; height: 10px;" src="img/Chevron Left.svg">
+             <div class="box-right">
+                <img src="img/Vector.svg" class="icon-img"/>
+                <div style="margin:0;" class="text">beautya.org</div>
+                <img src="https://img.icons8.com/ios-filled/50/000000/lock-2.png" class="lock-icon" alt="قفل" />
+              </div>
+        </div>
+
+        <div class="left-header">
+           
+            <div class="box">
+                <img class="icons" src="img/apple.svg">
+                <span class="text-icons">Apple</span> <!-- متن داخل کادر -->
+            </div>
+            <div class="box">
+                <img class="icons" src="img/tweeter.svg">
+                <span class="text-icons">Main / Twitter</span>
+            </div>
+            <div class="box">
+                <img src="img/p.svg">
+                <span class="text-icons">product</span>
+            </div>
+            <div class="box">
+                <img class="icons" src="img/net.svg">
+                <span class="text-icons">Netflix Originl</span>
+            </div>
+            <div class="box">
+                <img class="icons" src="img/develop.svg">
+                <span class="text-icons">Develop. Pr</span>
+            </div>
+            <div class="add-icon">+</div> <!-- آیکون به علاوه -->
+        </div>
+
+    </header>
+
+    <div class="menu">
+        <div class="site-name">
+            <img src="img/Group.png"> 
+            <h1 style="color: #79043C; margin-top: 0; font-size: 20px; font-style: italic;">BEAUTYA </h1> <!-- نام سایت -->
+        </div>
+        <div class="menu-item" onclick="location.href='makeup.html'">Women Make UP</div>
+        <div class="menu-item" onclick="location.href='skincare.html'">Women Skincare</div>
+        <div class="menu-item" onclick="location.href='gifts.html'">Gifts & Sets</div>
+        <div class="menu-item" onclick="location.href='branches.html'">Branches</div>
+        <div class="menu-item" onclick="location.href='ourbrand.html'">Our Brand</div>
+        <div class="menu-item" onclick="location.href='blog.html'">blog</div>
+        <button id="search" class="search"><img class="img-search" src="img/search icon.svg"></button>
+        <span style="opacity: 0.3;; margin-top: 30px; font-style: normal;">|</span>
+        <button class="lang"><img class="img-lang" src="img/language.svg"></button>
+    </div>
+
+<div class="searchBox"><input class="searchInput" type="text" placeholder="Enter the product name" id="searchbox">
+<button class="searchbtn" id="searchBtn"><img class="icon-search" src="img/search icon.svg"></button> </div>
+
+
+<script>
+    // وقتی روی دکمه سرچ کلیک شد، کادر ظاهر میشه
+    document.querySelector('.search').addEventListener('click', function() {
+      const searchBox = document.getElementById('searchBox'); // آیدی درست است
+      if (searchBox.style.display === 'none' || searchBox.style.display === '') { // چک کردن حالت خالی هم اضافه شد
+        searchBox.style.display = 'block';
+        // ممکن است بخواهید فوکوس را روی input بگذارید
+        document.getElementById('searchbox').focus();
+      } else {
+        searchBox.style.display = 'none';
+      }
+    });
+
+    // وقتی روی دکمه جستجو کلیک شد
+    // توجه: آیدی دکمه جستجو 'searchBtn' است، و آیدی input 'searchbox'
+    document.getElementById('searchBtn').addEventListener('click', function() {
+      // const query = document.getElementById('searchInput').value.trim(); // <-- این خط اشتباه بود
+      const query = document.getElementById('searchbox').value.trim(); // <-- اصلاح شده به searchbox
+      
+      if (query !== '') {
+        // اینجا کد جستجو رو می‌نویسی
+        // فرض کن می‌خوای توی سایت خودت جستجو کنی (site:beautya.org)
+        // اگر می‌خوای در گوگل کلی جستجو کنی، آن قسمت را حذف کن
+        const websiteDomain = 'beautya.org'; // دامنه سایت خودتان را اینجا قرار دهید
+        const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}+site:${websiteDomain}`;
+        
+        // const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}`; // اگر می‌خواهید در کل گوگل جستجو کند
+
+        window.open(searchUrl, '_blank');
+      } else {
+        alert('لطفاً نام محصول را وارد کنید.');
+      }
+    });
+
+    // اگر خواستید با زدن Enter در input هم جستجو انجام بشه:
+    document.getElementById('searchbox').addEventListener('keypress', function(event) {
+        if (event.key === 'Enter') {
+            event.preventDefault(); // جلوگیری از رفتار پیش‌فرض (مثلاً ارسال فرم)
+            document.getElementById('searchBtn').click(); // شبیه‌سازی کلیک روی دکمه جستجو
+        }
+    });
+</script>
+    <div class="faq-container">
+        <h1 class="faq-title">Frequently Asked Questions</h1>
+        <p class="faq-description">Find answers to common questions about Beautya products and services.</p>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span class="question-text">What makes Beautya products unique?</span>
+                <i class="fas fa-plus icon"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Beautya products are crafted with ethically sourced, natural ingredients, focusing on sustainable practices and cruelty-free development. We prioritize skin health and environmental responsibility in every formulation.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span class="question-text">Are Beautya products suitable for all skin types?</span>
+                <i class="fas fa-plus icon"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Yes, our product lines are designed to cater to a diverse range of skin types, including sensitive, oily, dry, and combination skin. We recommend checking individual product descriptions for specific ingredient lists and suitability.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span class="question-text">How can I find the right product for my skin concerns?</span>
+                <i class="fas fa-plus icon"></i>
+            </div>
+            <div class="faq-answer">
+                <p>We offer a personalized skin quiz on our website to help you identify the best products for your unique needs. You can also contact our customer service for tailored advice from our skincare experts.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span class="question-text">What is your return and exchange policy?</span>
+                <i class="fas fa-plus icon"></i>
+            </div>
+            <div class="faq-answer">
+                <p>We offer a 30-day money-back guarantee on all products. If you're not completely satisfied, you can return your purchase for a full refund or exchange. Please visit our 'Returns' page for detailed instructions.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span class="question-text">Do you ship internationally?</span>
+                <i class="fas fa-plus icon"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Yes, Beautya ships worldwide! Shipping fees and delivery times vary by destination. You can find more information on international shipping during the checkout process or on our 'Shipping' page.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span class="question-text">Are your products cruelty-free and vegan?</span>
+                <i class="fas fa-plus icon"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Absolutely! Beautya is proud to be 100% cruelty-free, and we never test on animals. Many of our products are also vegan, and this is clearly indicated on their respective product pages.</p>
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">
+                <span class="question-text">How often should I use Beautya skincare products?</span>
+                <i class="fas fa-plus icon"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Usage frequency varies by product and skin type. Generally, we recommend following the instructions on the product packaging. For a personalized routine, consider consulting with a dermatologist or our skincare specialists.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span class="question-text">How can I contact customer support?</span>
+                <i class="fas fa-plus icon"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Our customer support team is available via email at support@beautya.com, or through our 'Contact Us' page. We strive to respond to all inquiries within 24-48 business hours.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.faq-question').forEach(item => {
+            item.addEventListener('click', () => {
+                const faqItem = item.closest('.faq-item');
+                faqItem.classList.toggle('active');
+                const icon = item.querySelector('.icon');
+                if (faqItem.classList.contains('active')) {
+                    icon.classList.remove('fa-plus');
+                    icon.classList.add('fa-minus');
+                } else {
+                    icon.classList.remove('fa-minus');
+                    icon.classList.add('fa-plus');
+                }
+            });
+        });
+    </script>
+         
+<footer>
+    <div class="container footer-content">
+        <div class="footer-field">
+            <img src="img/bunny vector.svg">
+            <span class="text">No tests on animals</span>
+        </div>
+        <div class="footer-field">
+            <img src="img/lapm.svg">
+            <span class="text">Natural Ingredients</span>
+        </div>
+        <div class="footer-field">
+            <img src="img/barg.svg">
+            <span class="text">Scientific Innovation</span>
+        </div>
+        <div class="footer-field">
+            <img src="img/4barg.svg">
+            <span class="text">Your Wellness</span>
+        </div>
+    </div>
+    <!-- کادر پایین با بک گراند #510228 و متن سفید -->
+    <div class="footer-bottom-custom">
+        <h4 class="h4">How can we Help?</h4>
+        <p><a href="ourbrand.html">Beautya Branches</a></p>
+        <p><p><a href="contact.html">Contact Us</a></p>
+        <p><p><p><a href="faq.html">FAQ</a></p>
+        <p><a href="ourbrand.html">Our Brand</a></p>
+        <p><a href="blog.html">blog</a></p>
+
+        <h4 class="h4">Products</h4>
+        <p>Women Make up</p>
+        <p>Women Skincare</p>
+        <p>Gifts & Sets</p>
+
+        <h4 class="h4">Keep In Touch With Beautya</h4>
+        <p>Join the Beautya newsletter and be first to hear</p>
+        <p>about news, offers and skincare advice</p>
+
+
+<div class="email-input-wrapper">
+    <input type="email" id="email" name="email" placeholder="Email address">
+    <svg class="my-icon-svg" width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <path d="M23.7549 22.255H22.9649L22.6849 21.985C23.6649 20.845 24.2549 19.365 24.2549 17.755C24.2549 14.165 21.3449 11.255 17.7549 11.255C14.1649 11.255 11.2549 14.165 11.2549 17.755C11.2549 21.345 14.1649 24.255 17.7549 24.255C19.3649 24.255 20.8449 23.665 21.9849 22.685L22.2549 22.965V23.755L27.2549 28.745L28.7449 27.255L23.7549 22.255ZM17.7549 22.255C15.2649 22.255 13.2549 20.245 13.2549 17.755C13.2549 15.265 15.2649 13.255 17.7549 13.255C20.2449 13.255 22.2549 15.265 22.2549 17.755C22.2549 20.245 20.2449 22.255 17.7549 22.255Z" fill="#0C0C0C"/>
+        </svg>
+        
+  </div>
+  <div class="checkbox-container">
+    <input type="checkbox" id="terms-checkbox" name="terms">
+    <label for="terms-checkbox">I agree to Beautya’s Terms and Conditions and Privacy and Policy.</label>
+  </div>
+  
+  <div class="button-container">
+    <button class="subscribe-button">SUBSCRIBE</button>
+</div>
+    </div>
+
+<div class="custom-container">
+    
+    <!-- بخش متن‌ها در بالا -->
+    <div class="top-section">
+        <div class="text-row">
+            <!-- جای آیکون SVG -->
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM7 9C7 6.24 9.24 4 12 4C14.76 4 17 6.24 17 9C17 11.88 14.12 16.19 12 18.88C9.92 16.21 7 11.85 7 9Z" fill="#FA58A6"/>
+                <path d="M12 11.5C13.3807 11.5 14.5 10.3807 14.5 9C14.5 7.61929 13.3807 6.5 12 6.5C10.6193 6.5 9.5 7.61929 9.5 9C9.5 10.3807 10.6193 11.5 12 11.5Z" fill="#FA58A6"/>
+                </svg>
+                
+            </svg>
+            <span class="text-content">Dr. Richardson, California</span>
+        </div>
+        <div class="text-row">
+            <!-- جای آیکون SVG -->
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6.54 5C6.6 5.89 6.75 6.76 6.99 7.59L5.79 8.79C5.38 7.59 5.12 6.32 5.03 5H6.54ZM16.4 17.02C17.25 17.26 18.12 17.41 19 17.47V18.96C17.68 18.87 16.41 18.61 15.2 18.21L16.4 17.02ZM7.5 3H4C3.45 3 3 3.45 3 4C3 13.39 10.61 21 20 21C20.55 21 21 20.55 21 20V16.51C21 15.96 20.55 15.51 20 15.51C18.76 15.51 17.55 15.31 16.43 14.94C16.33 14.9 16.22 14.89 16.12 14.89C15.86 14.89 15.61 14.99 15.41 15.18L13.21 17.38C10.38 15.93 8.06 13.62 6.62 10.79L8.82 8.59C9.1 8.31 9.18 7.92 9.07 7.57C8.7 6.45 8.5 5.25 8.5 4C8.5 3.45 8.05 3 7.5 3Z" fill="#FA58A6"/>
+                </svg>
+                
+            </svg>
+            <span class="text-content">1-802-526-2463</span>
+        </div>
+    </div>
+    <!-- بخش آیکون‌ها در پایین -->
+    <div class="bottom-section">
+        <!-- 6 آیکون SVG -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M23.933 7.05204C23.8754 5.77422 23.669 4.89992 23.3761 4.13611C23.0689 3.34828 22.6608 2.67574 21.9934 2.01281C21.3261 1.34988 20.6588 0.931946 19.8714 0.629304C19.1081 0.331465 18.2343 0.129704 16.9572 0.0720576C15.6754 0.0144115 15.2673 0 12.0122 0C8.7524 0 8.34431 0.0144115 7.06726 0.0720576C5.7902 0.129704 4.91643 0.336269 4.15308 0.629304C3.36092 0.93675 2.68878 1.34508 2.02625 2.01281C1.36372 2.68054 0.946035 3.34828 0.643574 4.13611C0.350716 4.89992 0.144274 5.77422 0.0866628 7.05204C0.0290513 8.33467 0.0146484 8.743 0.0146484 12C0.0146484 15.2618 0.0290513 15.6701 0.0866628 16.948C0.144274 18.2258 0.350716 19.1001 0.643574 19.8639C0.950836 20.6517 1.35892 21.3243 2.02625 21.9872C2.68878 22.6549 3.36092 23.0681 4.14827 23.3707C4.91163 23.6685 5.7854 23.8703 7.06246 23.9279C8.34431 23.9856 8.7524 24 12.0074 24C15.2673 24 15.6754 23.9856 16.9524 23.9279C18.2295 23.8703 19.1033 23.6637 19.8666 23.3707C20.654 23.0633 21.3261 22.6549 21.9886 21.9872C22.6512 21.3195 23.0689 20.6517 23.3713 19.8639C23.669 19.1001 23.8706 18.2258 23.9282 16.948C23.9858 15.6653 24.0002 15.257 24.0002 12C24.0002 8.743 23.9906 8.32986 23.933 7.05204ZM21.7774 16.8519C21.7246 18.024 21.5278 18.6629 21.3645 19.0809C21.1485 19.6381 20.8844 20.0416 20.4619 20.4644C20.0395 20.8871 19.641 21.1417 19.0793 21.3675C18.6568 21.5308 18.0182 21.7278 16.8516 21.7806C15.589 21.8383 15.2097 21.8527 12.0026 21.8527C8.7956 21.8527 8.41633 21.8383 7.15368 21.7806C5.98224 21.7278 5.34371 21.5308 4.92603 21.3675C4.36912 21.1513 3.96584 20.8871 3.54335 20.4644C3.12087 20.0416 2.86642 19.6429 2.64077 19.0809C2.47754 18.6581 2.2807 18.0192 2.22789 16.8519C2.17028 15.5885 2.15588 15.209 2.15588 12C2.15588 8.79103 2.17028 8.41153 2.22789 7.14812C2.2807 5.97598 2.47754 5.33707 2.64077 4.91914C2.85682 4.36189 3.12087 3.95837 3.54335 3.53563C3.96584 3.11289 4.36432 2.85829 4.92603 2.63251C5.34852 2.46918 5.98704 2.27222 7.15368 2.21938C8.41633 2.16173 8.7956 2.14732 12.0026 2.14732C15.2097 2.14732 15.589 2.16173 16.8516 2.21938C18.0231 2.27222 18.6616 2.46918 19.0793 2.63251C19.6362 2.84868 20.0395 3.11289 20.4619 3.53563C20.8844 3.95837 21.1389 4.35709 21.3645 4.91914C21.5278 5.34187 21.7246 5.98079 21.7774 7.14812C21.835 8.41153 21.8494 8.79103 21.8494 12C21.8494 15.209 21.8302 15.5885 21.7774 16.8519Z" fill="#FA58A6"/>
+            <path d="M12.0028 5.83191C8.59413 5.83191 5.83838 8.59412 5.83838 12C5.83838 15.4108 8.59893 18.1682 12.0028 18.1682C15.4067 18.1682 18.1672 15.4012 18.1672 12C18.1672 8.58931 15.4115 5.83191 12.0028 5.83191ZM12.0028 16.0016C9.79437 16.0016 8.00361 14.2098 8.00361 12C8.00361 9.79028 9.79437 7.99844 12.0028 7.99844C14.2113 7.99844 16.002 9.79028 16.002 12C16.002 14.2098 14.2113 16.0016 12.0028 16.0016Z" fill="#FA58A6"/>
+            <path d="M18.4071 7.03282C19.2025 7.03282 19.8474 6.38759 19.8474 5.59167C19.8474 4.79574 19.2025 4.15051 18.4071 4.15051C17.6116 4.15051 16.9668 4.79574 16.9668 5.59167C16.9668 6.38759 17.6116 7.03282 18.4071 7.03282Z" fill="#FA58A6"/>
+            <path d="M0 12C0 15.2618 0.0144029 15.6701 0.0720144 16.948C0.129626 18.2258 0.336067 19.1001 0.628926 19.8639C0.936187 20.6517 1.34427 21.3243 2.0116 21.9872C2.67413 22.6501 3.34627 23.0681 4.13363 23.3707C4.89698 23.6685 5.77075 23.8703 7.04781 23.9279C8.32967 23.9856 8.73775 24 11.9928 24C15.2527 24 15.6607 23.9856 16.9378 23.9279C18.2148 23.8703 19.0886 23.6637 19.852 23.3707C20.6393 23.0633 21.3115 22.6549 21.974 21.9872C22.6365 21.3243 23.0542 20.6517 23.3567 19.8639C23.6543 19.1001 23.856 18.2258 23.9136 16.948C23.9712 15.6653 23.9856 15.257 23.9856 12C23.9856 8.73819 23.9712 8.32986 23.9136 7.05204C23.856 5.77422 23.6495 4.89992 23.3567 4.13611C23.0494 3.34828 22.6413 2.67574 21.974 2.01281C21.3163 1.34508 20.6441 0.931946 19.8568 0.629304C19.0934 0.331465 18.2196 0.129704 16.9426 0.0720576C15.6607 0.0144115 15.2527 0 11.9976 0C8.73775 0 8.32967 0.0144115 7.05261 0.0720576C5.77555 0.129704 4.90178 0.336269 4.13843 0.629304C3.35107 0.93675 2.67894 1.34508 2.0164 2.01281C1.35387 2.68054 0.936187 3.34828 0.633727 4.13611C0.336067 4.89992 0.129626 5.77422 0.0720144 7.05204C0.0144029 8.32986 0 8.73819 0 12ZM2.16523 12C2.16523 8.79584 2.17964 8.41153 2.23725 7.14812C2.29006 5.97598 2.4869 5.33707 2.65013 4.91914C2.86617 4.36189 3.13023 3.95837 3.55271 3.53563C3.97519 3.11289 4.37367 2.85829 4.93539 2.63251C5.35787 2.46918 5.9964 2.27222 7.16303 2.21938C8.42568 2.16173 8.80496 2.14732 12.012 2.14732C15.219 2.14732 15.5983 2.16173 16.861 2.21938C18.0324 2.27222 18.6709 2.46918 19.0886 2.63251C19.6455 2.84868 20.0488 3.11289 20.4713 3.53563C20.8938 3.95837 21.1482 4.35709 21.3739 4.91914C21.5371 5.34187 21.7339 5.98079 21.7868 7.14812C21.8444 8.41153 21.8588 8.79103 21.8588 12C21.8588 15.209 21.8444 15.5885 21.7868 16.8519C21.7339 18.024 21.5371 18.6629 21.3739 19.0809C21.1578 19.6381 20.8938 20.0416 20.4713 20.4644C20.0488 20.8871 19.6503 21.1417 19.0886 21.3675C18.6661 21.5308 18.0276 21.7278 16.861 21.7806C15.5983 21.8383 15.219 21.8527 12.012 21.8527C8.80496 21.8527 8.42568 21.8383 7.16303 21.7806C5.9916 21.7278 5.35307 21.5308 4.93539 21.3675C4.37848 21.1513 3.97519 20.8871 3.55271 20.4644C3.13023 20.0416 2.87578 19.6429 2.65013 19.0809C2.4869 18.6581 2.29006 18.0192 2.23725 16.8519C2.17483 15.5885 2.16523 15.2042 2.16523 12Z" fill="#FA58A6"/>
+            </svg>
+                      
+            <!-- آیکون 1 -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17.2137 13.3281L17.8356 9.23299H13.9452V6.57667C13.9452 5.45604 14.4877 4.36308 16.2301 4.36308H18V0.876675C18 0.876675 16.3945 0.599976 14.8603 0.599976C11.6548 0.599976 9.56164 2.56177 9.56164 6.11182V9.23299H6V13.3281H9.56164V23.2284C10.2767 23.3419 11.0082 23.4 11.7534 23.4C12.4986 23.4 13.2301 23.3419 13.9452 23.2284V13.3281H17.2137Z" fill="#FA58A6"/>
+                </svg>
+                
+               <!-- آیکون 2 --> 
+               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21.0571 7.18078C21.0664 7.39198 21.0664 7.59358 21.0664 7.80478C21.0756 14.208 16.3712 21.6 7.76793 21.6C5.23048 21.6 2.73933 20.8416 0.600098 19.4208C0.970528 19.4688 1.34096 19.488 1.71139 19.488C3.81358 19.488 5.86021 18.7584 7.51789 17.4048C5.51756 17.3664 3.75802 16.0128 3.14681 14.0352C3.85063 14.1792 4.57296 14.1504 5.25826 13.9488C3.08198 13.5072 1.51691 11.52 1.50765 9.20639C1.50765 9.18719 1.50765 9.16799 1.50765 9.14879C2.15591 9.52319 2.88751 9.73439 3.62837 9.75359C1.58174 8.33278 0.942746 5.50077 2.18369 3.28317C4.5637 6.31678 8.06427 8.15038 11.8241 8.35198C11.4445 6.67198 11.9631 4.90557 13.1762 3.71517C15.0561 1.88156 18.0196 1.97756 19.7977 3.92637C20.8441 3.71517 21.8535 3.31197 22.7704 2.74556C22.4185 3.86877 21.6869 4.81917 20.7145 5.42397C21.6406 5.30877 22.5481 5.04957 23.4001 4.66557C22.7704 5.64477 21.9739 6.48958 21.0571 7.18078Z" fill="#FA58A6"/>
+                </svg>
+               <!-- آیکون 3 -->  
+               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_3347_206)">
+                <path d="M11.9951 0C5.36076 0 0 5.37062 0 11.9951C0 17.0794 3.15919 21.4233 7.62156 23.1707C7.51296 22.2229 7.42411 20.7618 7.66104 19.7252C7.87824 18.7873 9.06293 13.7622 9.06293 13.7622C9.06293 13.7622 8.70754 13.0416 8.70754 11.9852C8.70754 10.3167 9.67502 9.07281 10.8795 9.07281C11.9062 9.07281 12.3998 9.84286 12.3998 10.761C12.3998 11.7877 11.7482 13.3278 11.4027 14.7594C11.1164 15.9539 12.0049 16.9313 13.1798 16.9313C15.3122 16.9313 16.9511 14.6804 16.9511 11.4422C16.9511 8.56932 14.8877 6.5652 11.9358 6.5652C8.51995 6.5652 6.51583 9.12216 6.51583 11.768C6.51583 12.7947 6.91073 13.9004 7.40436 14.5027C7.5031 14.6211 7.51296 14.7297 7.48334 14.8482C7.3945 15.2234 7.18716 16.0428 7.14768 16.2106C7.09831 16.4278 6.96996 16.4772 6.7429 16.3686C5.26202 15.6577 4.33402 13.4661 4.33402 11.7088C4.33402 7.92761 7.07856 4.45248 12.2616 4.45248C16.4179 4.45248 19.6561 7.41422 19.6561 11.383C19.6561 15.5195 17.0498 18.8466 13.4364 18.8466C12.2221 18.8466 11.0769 18.2147 10.6919 17.4644C10.6919 17.4644 10.0897 19.7548 9.94159 20.3176C9.67502 21.3641 8.94446 22.6672 8.45083 23.4669C9.57631 23.8124 10.761 24 12.0049 24C18.6294 24 24 18.6294 24 12.0049C23.9901 5.37062 18.6195 0 11.9951 0Z" fill="#FA58A6"/>
+                </g>
+                <defs>
+                <clipPath id="clip0_3347_206">
+                <rect width="24" height="24" rx="6" fill="white"/>
+                </clipPath>
+                </defs>
+                </svg>
+                <!-- آیکون 4 -->
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22.8002 12.1815C22.8002 10.7961 21.7373 9.67165 20.4276 9.67165C19.7823 9.67165 19.2129 9.93267 18.7953 10.3744C17.1819 9.1496 14.9422 8.34645 12.4747 8.24606L13.5566 2.88503L17.068 3.6681C17.106 4.61181 17.8462 5.3748 18.7573 5.3748C19.6874 5.3748 20.4466 4.57165 20.4466 3.58779C20.4466 2.60393 19.6874 1.80078 18.7573 1.80078C18.093 1.80078 17.5236 2.20236 17.2578 2.80472L13.3288 1.92125C13.215 1.90118 13.1011 1.92125 13.0062 1.98149C12.9113 2.04173 12.8543 2.14212 12.8164 2.26259L11.6206 8.24606C9.09615 8.32637 6.83745 9.10944 5.20512 10.3744C4.78754 9.95275 4.19914 9.67165 3.57278 9.67165C2.26311 9.67165 1.2002 10.7961 1.2002 12.1815C1.2002 13.2055 1.76962 14.0689 2.60477 14.4705C2.5668 14.7114 2.54782 14.9724 2.54782 15.2335C2.54782 19.0886 6.78051 22.2008 12.0192 22.2008C17.2578 22.2008 21.4905 19.0886 21.4905 15.2335C21.4905 14.9724 21.4715 14.7315 21.4336 14.4905C22.2118 14.089 22.8002 13.2055 22.8002 12.1815ZM6.57172 13.9685C6.57172 12.9846 7.33095 12.1815 8.261 12.1815C9.19106 12.1815 9.95028 12.9846 9.95028 13.9685C9.95028 14.9524 9.19106 15.7555 8.261 15.7555C7.33095 15.7555 6.57172 14.9524 6.57172 13.9685ZM16.0051 18.687C14.8473 19.9118 12.6455 19.9921 12.0002 19.9921C11.3549 19.9921 9.13411 19.8917 7.99527 18.687C7.82445 18.5063 7.82445 18.2051 7.99527 18.0244C8.1661 17.8437 8.45081 17.8437 8.62164 18.0244C9.3429 18.7874 10.8993 19.0685 12.0192 19.0685C13.139 19.0685 14.6765 18.7874 15.4167 18.0244C15.5875 17.8437 15.8723 17.8437 16.0431 18.0244C16.1759 18.2252 16.1759 18.5063 16.0051 18.687ZM15.7014 15.7555C14.7714 15.7555 14.0121 14.9524 14.0121 13.9685C14.0121 12.9846 14.7714 12.1815 15.7014 12.1815C16.6315 12.1815 17.3907 12.9846 17.3907 13.9685C17.3907 14.9524 16.6315 15.7555 15.7014 15.7555Z" fill="#FA58A6"/>
+                    </svg>
+                 <!-- آیکون 5 -->    
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M25.24 8H21.0966V24.3478C21.0966 26.2957 19.503 27.8957 17.5199 27.8957C15.5367 27.8957 13.9431 26.2957 13.9431 24.3478C13.9431 22.4348 15.5013 20.8695 17.4137 20.8V16.6957C13.1995 16.7652 9.7998 20.1391 9.7998 24.3478C9.7998 28.5913 13.2703 32 17.5553 32C21.8403 32 25.3107 28.5565 25.3107 24.3478V15.9652C26.8689 17.0783 28.7812 17.7391 30.7998 17.7739V13.6696C27.6835 13.5652 25.24 11.0609 25.24 8Z" fill="#FA58A6"/>
+            </svg>
+             <!-- آیکون 6 --> 
+    </div>
+
+</div>
+<div class="footer-custom-container">
+    <div class="footer-content-wrapper">
+        <div class="footer-top-info">
+            <svg class="footer-info-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#CBCBCB" width="20px" height="20px">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.52 10 10 10 10-4.52 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2v-6zm0 8h2v2h-2v-2z"/>
+                <path fill="none" d="M0 0h24v24H0z"/>
+            </svg>
+            <p class="footer-top-text">2023 Beautya. All Rights Reserved.</p>
+        </div>
+        <div class="footer-bottom-links">
+            <a href="#" class="footer-link-item">Terms & Conditions</a>
+            <a href="#" class="footer-link-item">Privacy Policy</a>
+        </div>
+    </div>
+</div>
+
+</footer>
+
+    </body>
+    </html>

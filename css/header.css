@@ -1,0 +1,238 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+
+/* استایل هدر */
+header {
+    display: flex; /* استفاده از فلکس برای چیدمان */
+    justify-content: space-between; /* فاصله بین دو نیمه */
+    align-items: center; /* تراز عمودی وسط */
+    background-color: #f8f8f8; /* رنگ پس‌زمینه هدر */
+    padding: 10px 20px; /* فاصله داخلی */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* سایه برای هدر */
+    color: #404040;
+    font-size: 15px;
+    
+}
+.right-header , .left-header{
+    display: block;
+}
+.phone-box-right{
+    display: none;
+}
+
+/* استایل نیمه چپ هدر */
+.left-header {
+    display: flex; /* استفاده از فلکس برای چیدمان */
+    align-items: center; /* تراز عمودی وسط */
+    overflow: hidden; 
+}
+
+/* استایل آیکون به علاوه */
+.add-icon {
+    background-color: rgba(128, 128, 128, 0.3); /* رنگ طوسی با شفافیت */
+    border-radius: 50%; /* گرد کردن */
+    width: 30px; /* عرض آیکون */
+    height: 30px; /* ارتفاع آیکون */
+    display: flex; /* استفاده از فلکس برای مرکز کردن */
+    justify-content: center; /* تراز افقی وسط */
+    align-items: center; /* تراز عمودی وسط */
+    margin-right: 5px; /* فاصله از کادر بعدی */
+}
+
+/* استایل کادرها */
+.box {
+    background-color: rgba(209, 207, 207, 0.3); /* رنگ طوسی با شفافیت */
+    border-radius: 5px; /* گرد کردن گوشه‌ها */
+    width: 148px; /* عرض کادر */
+    height: 20px; /* ارتفاع کادر */
+    display: flex; /* استفاده از فلکس برای چیدمان محتوا */
+    align-items: center; /* تراز عمودی وسط */
+    padding: 0 5px; /* فاصله داخلی */
+    margin-left: 5px; /* فاصله بین کادرها */
+}
+.icons{
+   height: 15px;
+   margin-right: 2px;
+}
+.text-icons{
+    font-size: 12px;
+}
+/* استایل آیکون داخل کادرها */
+.box-icon {
+    margin-left: auto; /* تراز به سمت راست کادر */
+    background-color: transparent; /* بدون پس‌زمینه */
+    margin-right: 10px;
+}
+
+/* استایل نیمه راست هدر */
+.right-header {
+    display: flex;
+    align-items: center;
+}
+
+.box-right {
+width: 300px;
+height: 20px;
+background-color: rgba(174, 173, 173, 0.3); /* طوسی کم شفافیت */
+border-radius: 5px; /* گوشه‌های گرد */
+display: flex;
+align-items: center;
+padding: 0 5px;
+box-sizing: border-box;
+}
+
+.icon-img {
+width: 10px;
+height: 10px;
+flex-shrink: 0;
+}
+
+.text {
+margin-left: 10px;
+font-size: 14px;
+white-space: nowrap; /* جلوگیری از شکستن خط */
+}
+
+.lock-icon {
+width: 16px;
+height: 16px;
+
+flex-shrink: 0;
+}
+
+.icon-img {
+width: 20px;
+height: 20px;
+flex-shrink: 0;
+}
+
+.text {
+margin: 0 10px;
+font-size: 14px;
+flex-shrink: 0;
+}
+
+.lock-icon {
+width: 16px;
+height: 16px;
+margin-left: auto; /* سمت راست */
+}
+/* استایل دایره‌ها */
+.circle {
+    width: 10px; /* قطر دایره‌ها */
+    height: 10px; /* قطر دایره‌ها */
+    border-radius: 50%; /* گرد کردن دایره‌ها */
+    margin-left: 5px; /* فاصله بین دایره‌ها */
+}
+
+.green { background-color: #61C454; 
+    margin-right: 15px;}
+.yellow { background-color: #F4BD50; }
+.red { background-color: #ED6A5E;
+    
+ }
+/* استایل منو */
+.menu {
+    display: flex; /* استفاده از فلکس برای چیدمان منو */
+    align-items: center; /* تراز عمودی وسط */
+    height: 80px; /* ارتفاع منو */
+    background: linear-gradient(to right , #f5d9e7 10% , transparent 30% ) , linear-gradient(to right , transparent 70% , #ffffff 90%); /* گرادیان رنگی */
+    padding: 0 20px; /* فاصله داخلی */
+    margin-top: 10px; /* فاصله از بالای صفحه (ارتفاع هدر) */
+}
+
+/* استایل آیتم‌های منو */
+.menu-item {
+    margin: 0 15px; /* فاصله بین آیتم‌ها */
+    cursor: pointer; /* نشانگر ماوس به شکل دست */
+    display: flex; /* استفاده از فلکس برای تراز کردن متن */
+    justify-content: center; /* تراز افقی وسط */
+    align-items: center; /* تراز عمودی وسط */
+    height: 100%; /* ارتفاع کامل منو */
+    font-size:13px ;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    padding-top: 36px;
+    
+    
+}
+
+/* استایل تصویر و نام سایت */
+.site-name {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* تراز عمودی وسط */
+    justify-content: center;
+    margin-right: auto; /* ایجاد فاصله خودکار از سمت راست */
+    margin-left: 20px;
+}
+
+.site-name img {
+    width: 30px; /* عرض تصویر سایت */
+    height: auto; /* حفظ نسبت ابعاد تصویر */
+    margin-left: 0; /* فاصله بین تصویر و نام سایت */
+}
+
+/* استایل تصویر پس‌زمینه */
+.search{
+    margin-left: 20px;
+    height: 35px;
+    margin-top: 35px;
+    background-color: transparent;
+    border: none;
+}
+.img-search{
+    height: 28px;
+}
+.lang{
+    height: 35px;
+    margin-top: 35px;
+    background-color: transparent;
+    border: none;
+}
+.img-lang{
+    height: 19px;
+}
+.searchBox{
+    
+    position: absolute;
+    right: 70px;
+    display: none;
+    box-shadow:5px 5px 5px rgb(204, 202, 202);
+}
+.searchInput{
+    height: 10px;
+    border-radius: 3px;
+    border: 1px solid rgb(180, 178, 178);
+    padding: 5px;
+
+}
+.search-input::placeholder{
+    font-size: 10px;
+    
+}
+.searchBtn{
+    height: 21px;
+    width: 19px;
+    position: absolute;
+    bottom: 0;
+    
+}
+.icon-search{
+    height: 17px;
+   position: absolute;
+   bottom: 0;
+   left: 0; 
+}/* --- شروع تغییرات برای منوی همبرگری --- */
+@media (max-width: 768px) {
+    
+.phone-box-right{
+    display: inline-block;
+}
+.right-header , .left-header{
+    display: none;
+}
+}
